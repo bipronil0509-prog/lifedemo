@@ -1,0 +1,75 @@
+{
+  "hospital": {
+    "name": "Tata Medical Center",
+    "address": "14, MAR, DH Block(Newtown), Action Area I, Newtown, Kolkata, West Bengal 700160",
+    "lat": 22.5802,
+    "lng": 88.4812
+  },
+  "mock_donors": [
+    {
+      "id": "donor_bipradip_001",
+      "full_name": "Bipradip",
+      "phone_number": "+919876543210",
+      "blood_group": "O-",
+      "lat": 22.5835,
+      "lng": 88.4891,
+      "is_donor_active": true,
+      "total_donations": 5,
+      "badges": ["lightning_donor", "first_responder"]
+    },
+    {
+      "id": "donor_rahul_002",
+      "full_name": "Rahul",
+      "phone_number": "+919830098300",
+      "blood_group": "AB+",
+      "lat": 22.5765,
+      "lng": 88.4715,
+      "is_donor_active": true,
+      "total_donations": 2,
+      "badges": ["first_responder"]
+    },
+    {
+      "id": "donor_sneha_003",
+      "full_name": "Sneha",
+      "phone_number": "+919831198311",
+      "blood_group": "AB+",
+      "lat": 22.6120,
+      "lng": 88.4410,
+      "is_donor_active": false,
+      "total_donations": 8,
+      "badges": ["veteran_donor"]
+    }
+  ],
+  "mock_requests": [
+    {
+      "id": "req_val_1001",
+      "requester_name": "Siddharth Sen",
+      "blood_group": "AB+",
+      "urgency_level": "critical",
+      "status": "live",
+      "hospital_name": "Tata Medical Center",
+      "lat": 22.5802,
+      "lng": 88.4812,
+      "radius_km": 15,
+      "units_needed": 2,
+      "gate1_passed": true,
+      "gate2_passed": true,
+      "gate3_passed": true
+    },
+    {
+      "id": "req_val_1002",
+      "requester_name": "Suspicious Request",
+      "blood_group": "O-",
+      "urgency_level": "critical",
+      "status": "pending",
+      "hospital_name": "Fake Hospital",
+      "lat": 22.8520,
+      "lng": 88.3510,
+      "radius_km": 15,
+      "units_needed": 10,
+      "gate1_passed": true,
+      "gate2_passed": false,
+      "gate3_passed": false
+    }
+  ]
+}

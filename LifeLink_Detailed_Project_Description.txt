@@ -1,0 +1,140 @@
+LifeLink: Verified Community Donation Platform
+"Every drop verified. Every life protected."
+Built for: HackSphere 2025 · Techno International New Town · Software Development Track (Full-Stack / Backend)
+Primary Focus: Blood Donation (fastest to demo, most immediately life-saving)
+Target Users: General fitness & wellness users + Elderly / chronic illness patients
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+LifeLink is a community-driven, verified donation platform that connects people in urgent medical need — for blood, organs, and financial support — with willing donors nearby. Unlike existing platforms, LifeLink makes trust its core product: every request passes through a three-gate verification system before going live, and an AI-powered anti-trafficking engine screens for suspicious patterns in real time. 
+
+The platform's defining feature is the Emergency Pulse system — the moment a verified request goes live, every eligible donor within a smart radius is instantly pinged via push notification and SMS, turning a passive directory into an active emergency response network.
+
+================================================================================
+2. PROBLEM STATEMENT
+================================================================================
+India faces a chronic and preventable crisis in medical donation:
+- Blood Shortage: Requests spread via unverified WhatsApp forwards. Families in panic, no trust, no speed.
+- Organ Donation: Fragmented government portals, no community layer. Organs go unmatched due to poor reach.
+- Medical Crowdfunding: Platforms like Ketto have zero medical verification. Fraud drains trust from genuine cases.
+- Trafficking via Fake Requests: Completely unaddressed by any existing platform. Vulnerable people exploited at peak crisis.
+
+The root cause is not a lack of willing donors — it is a complete absence of trust infrastructure. LifeLink is built entirely around solving this.
+
+================================================================================
+3. SOLUTION OVERVIEW (THREE PILLARS)
+================================================================================
+Pillar 1 — Verified Requests Only: No request reaches the public feed without passing through three sequential trust gates. This is non-negotiable.
+Pillar 2 — Emergency Pulse (Hyper-Local Radius Ping): The moment a request clears verification, the system queries all eligible donors within a smart radius based on urgency level, and fires simultaneous push + SMS notifications. The app comes to the donors.
+Pillar 3 — AI Anti-Trafficking Shield: A Claude API-powered scoring engine runs on every request and every donor account, flagging suspicious patterns before a human moderator reviews them. Edge cases are always reviewed by a human, not auto-deleted.
+
+================================================================================
+4. THE TRUST ARCHITECTURE — THREE GATE SYSTEM
+================================================================================
+Every single request must pass all three gates sequentially:
+
+Gate 1 — Aadhaar OTP Identity Verification
+- The requester's phone number is verified against a mock Aadhaar OTP flow.
+- Ensures one person cannot create multiple accounts under different names.
+- Identity is tied to a real, government-issued ID.
+
+Gate 2 — Hospital Document Validation
+- Requester uploads a hospital admission letter, prescription, or doctor's certificate.
+- Claude Vision API validates: Is it a genuine medical document? Does the blood group match? Is the hospital registered?
+- Verified Hospital partners can bypass this gate (instant trust elevation).
+
+Gate 3 — AI Trafficking Screening
+- AI engine scores every request on a 0–100 risk scale. Requests above threshold go to moderator queue.
+- Red flags: Identity farming, simultaneous blood/organ/money requests, suspicious geography (500+ km away), exploitation of system, pure scam patterns.
+- Flagged requests are NOT auto-deleted, preserving nuance for edge cases.
+
+================================================================================
+5. EMERGENCY PULSE — HYPER-LOCAL RADIUS PING
+================================================================================
+Smart Radius by Urgency:
+- Critical (< 6 hours): 15 km radius. Pings all matching blood group donors.
+- Urgent (< 24 hours): 8 km radius. Pings matching + universal donors (O-).
+- Planned (< 72 hours): 5 km radius. Pings exact blood group match only.
+* Auto-Escalation: If zero donors found, radius auto-expands by 5 km every 30 mins.
+
+Multi-Channel Notification Strategy:
+- In-app Push Notification (Firebase Cloud Messaging): Instant trigger.
+- SMS Fallback (MSG91/Twilio): If push not opened within 10 minutes.
+- Email Alert (Nodemailer): For planned/non-critical requests.
+- WhatsApp Message (Twilio): For elderly donors without smartphones.
+
+Live Requester Tracker: Requesters see real-time updates as donors respond, view live ETA and distance, and can message donors anonymously.
+
+================================================================================
+6. USER ROLES & FLOWS
+================================================================================
+- Requester: Post verified requests, track donors in real time, chat anonymously.
+- Donor: Browse map, filter by blood group/distance, one-tap pledge, earn badges.
+- Verifier (Hospital/NGO): Co-sign requests for trust elevation, post directly.
+- Moderator (Admin): Review AI-flagged requests, approve/reject, ban offenders.
+
+================================================================================
+7. CORE FEATURES
+================================================================================
+7.1 Unified Map Feed: Color-coded pins (Red=Critical, Yellow=Active, Green=Fulfilled, Blue=Verified Hospital).
+7.2 Blood Group Filter: 90-day donation gap enforced automatically.
+7.3 Anonymous Chat: Unlocks after pledge. Home address never shown (only hospital pin). AI reviews logs for grooming.
+7.4 Gamification: Badges for first responders, fast response (Lightning Donor), multiple donations, and referrals.
+7.5 Privacy Protections: Exact donor coordinates hidden. Location data auto-deleted after 48 hours.
+
+================================================================================
+8. TECHNICAL ARCHITECTURE
+================================================================================
+8.1 Tech Stack:
+- Frontend: React + Tailwind CSS + Leaflet.js
+- Backend: Node.js + Express
+- Database: Supabase (PostgreSQL + PostGIS) for real-time and geospatial.
+- Auth: Supabase Auth + mock Aadhaar OTP
+- AI Engine: Claude API (Sonnet 3.5)
+- Notifications: Firebase (Push), MSG91 (SMS)
+- Storage: Cloudinary (Images/Documents)
+- Deploy: Vercel (Frontend), Railway (Backend)
+
+8.2 Geospatial Query (Core Logic):
+- Supabase PostGIS handles radius queries using ST_DWithin.
+- Flow: Request created -> Radius calculated -> PostGIS query fetches eligible donors -> FCM push fired -> Cron job for SMS fallback -> Real-time tracker updates.
+
+================================================================================
+9. 8-HOUR BUILD TIMELINE (Hackathon Scope)
+================================================================================
+Hour 1: Supabase schema + auth + role system
+Hour 2: Mock Aadhaar OTP flow + user profile
+Hour 3: Request creation + document upload
+Hour 4: Map feed + request pins
+Hour 5: Donor matching logic + simulated Emergency Pulse
+Hour 6: One-tap pledge + live tracker
+Hour 7: AI trafficking flag UI + moderator queue
+Hour 8: Deploy + rehearse pitch
+* Note: Real Aadhaar API, SMS DLT, etc., are simulated for the 8-hour hackathon timeframe.
+
+================================================================================
+10. MVP DEMO FLOW (3-Minute Pitch)
+================================================================================
+1. Requester submits blood request with doc upload.
+2. 3-gate verification real-time demo (OTP -> Scan -> AI score).
+3. Request goes LIVE -> map pin -> Emergency Pulse pings nearby donors.
+4. Donor taps Pledge.
+5. Requester tracker updates live (ETA 20 min).
+6. Moderator queue shows AI-flagged suspicious request breakdown.
+
+================================================================================
+11. FUTURE ROADMAP
+================================================================================
+Phase 2 (Mo 2-3): Organ donation registry, medical crowdfunding.
+Phase 3 (Mo 4-6): Real Aadhaar DigiLocker integration, Hospital EHR integration.
+Phase 4 (Mo 6-12): Pan-India NGO network, Gov API integration.
+
+================================================================================
+12. WHY LIFELINK WINS HACKSPHERE
+================================================================================
+- Social Impact: Directly addresses preventable deaths from blood shortage.
+- Technical Depth: 3-gate trust system + PostGIS + AI + real-time subscriptions.
+- Originality: verified blood + AI anti-trafficking + radius ping combined.
+- Demo Quality: Visual map + real-time tracking = stunning 3-minute pitch.
+- Scalability: Readily scales to organs and crowdfunding.

@@ -52,7 +52,7 @@ export function useRealtime<T>(
           table: table,
           filter: filterString,
         },
-        (payload) => {
+        (payload: any) => {
           const { eventType, new: newRow } = payload;
           if (eventType === 'INSERT') {
             setData((prev) => [newRow as T, ...prev]);

@@ -64,3 +64,13 @@ export interface PulsePayload {
   lat: number;
   lng: number;
 }
+
+export interface ChatMessage {
+  id: string;
+  request_id: string;
+  sender_id: string;
+  sender_name?: string;
+  content: string;
+  flagged_by_ai: boolean;
+  created_at: string;
+}

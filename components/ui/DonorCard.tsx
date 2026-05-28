@@ -15,11 +15,11 @@ export function DonorCard({ donor, distance, onPledgeClick, isPledged = false }:
   const getBadgeIcon = (badge: string) => {
     switch (badge) {
       case 'lightning_donor':
-        return <Zap className="w-3.5 h-3.5 text-amber-400" title="Lightning Donor" />;
+        return <Zap className="w-3.5 h-3.5 text-amber-400" />;
       case 'first_responder':
-        return <Shield className="w-3.5 h-3.5 text-blue-400" title="First Responder" />;
+        return <Shield className="w-3.5 h-3.5 text-blue-400" />;
       default:
-        return <Award className="w-3.5 h-3.5 text-emerald-400" title="Donor Badge" />;
+        return <Award className="w-3.5 h-3.5 text-emerald-400" />;
     }
   };
 

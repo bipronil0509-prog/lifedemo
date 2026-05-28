@@ -12,7 +12,7 @@ export const createClient = () => {
       auth: {
         getUser: async () => {
           // Check cookies for mock user
-          const cookieStore = cookies();
+          const cookieStore = await cookies();
           const mockUser = cookieStore.get('lifelink_mock_user')?.value;
           return { data: { user: mockUser ? JSON.parse(mockUser) : null }, error: null };
         },
@@ -39,15 +39,17 @@ export const createClient = () => {
     } as any;
   }
 
-  const cookieStore = cookies();
+  const cookieStorePromise = cookies();
 
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
-      getAll() {
+      async getAll() {
+        const cookieStore = await cookieStorePromise;
         return cookieStore.getAll();
       },
-      setAll(cookiesToSet) {
+      async setAll(cookiesToSet) {
         try {
+          const cookieStore = await cookieStorePromise;
           cookiesToSet.forEach(({ name, value, options }) =>
             cookieStore.set(name, value, options)
           );
